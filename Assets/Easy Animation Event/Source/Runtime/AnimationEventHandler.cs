@@ -15,13 +15,14 @@ namespace EasyAnimationEvent
         /// List of AnimationEventData instances representing animation events to manage.
         public List<AnimationEventData> animationEvents = new List<AnimationEventData>();
 
+        public bool initializeOnAwake = true;
+
         private void Awake()
         {
             animator = GetComponent<Animator>();
-        }
-
-        private void Start()
-        {
+            
+            if(!initializeOnAwake) return;
+            
             AddEvents();
         }
 
